@@ -26,10 +26,10 @@ in
   services.fail2ban = {
     enable = true;
     bantime-increment.enable = true;
-    # LAN clients reach forwarded ports as the WAN IP (router NAT loopback).
-    ignoreIP = [ config.networking.custom.wanIp ];
     extraPackages = [ pkgs.curl ];
     jails = {
+      # LAN clients reach forwarded ports as the WAN IP (router NAT loopback).
+      DEFAULT.settings.ignorecommand = ''test "<ip>" = "$(cat /var/lib/wan-ip/ip)"'';
       nginx-http-auth.settings.enabled = true;
       nginx-bad-request.settings.enabled = true;
       nginx-bruteforce.settings = {

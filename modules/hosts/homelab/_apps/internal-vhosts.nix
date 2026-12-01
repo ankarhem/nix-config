@@ -9,7 +9,6 @@ let
     "100.64.0.0/10" # tailscale
     "fd7a:115c:a1e0::/48" # tailscale
     "172.16.0.0/12" # docker
-    config.networking.custom.wanIp # the router's NAT loopback rewrites LAN clients to it
   ];
 in
 {
@@ -20,7 +19,10 @@ in
         { name, ... }:
         {
           config.extraConfig = lib.mkIf (lib.any (z: lib.hasSuffix ".${z}" name) internalZones) ''
-            ${lib.concatMapStrings (a: "allow ${a};\n") allowed}deny all;
+            ${lib.concatMapStrings (a: "allow ${a};\n") allowed}
+            # the router's NAT loopback rewrites LAN clients to the WAN IP
+            include /var/lib/wan-ip/nginx-allow.conf;
+            deny all;
           '';
         }
       )
