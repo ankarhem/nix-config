@@ -7,7 +7,6 @@ let
   inherit (inputs)
     homebrew-core
     homebrew-cask
-    homebrew-bundle
     homebrew-sikarugir
     ;
 in
@@ -45,7 +44,6 @@ in
         taps = {
           "homebrew/homebrew-core" = homebrew-core;
           "homebrew/homebrew-cask" = homebrew-cask;
-          "homebrew/homebrew-bundle" = homebrew-bundle;
           "Sikarugir-App/homebrew-sikarugir" = homebrew-sikarugir;
         };
 

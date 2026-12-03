@@ -8,7 +8,7 @@
     forceSSL = true;
     useACMEHost = "internal.internetfeno.men";
     locations."/" = {
-      proxyPass = "http://127.0.0.1:${builtins.toString config.services.bazarr.listenPort}";
+      proxyPass = "http://127.0.0.1:${builtins.toString config.services.bazarr.settings.general.port}";
       proxyWebsockets = true;
     };
   };

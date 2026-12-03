@@ -5,7 +5,7 @@
     {
       systemd.tmpfiles.rules = [
         "L+ /var/lib/hon-stats/current - - - - ${
-          inputs.hon-stats.packages.${pkgs.hostPlatform.system}.hon-stats
+          inputs.hon-stats.packages.${pkgs.stdenv.hostPlatform.system}.hon-stats
         }"
       ];
 

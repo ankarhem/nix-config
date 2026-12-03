@@ -36,9 +36,6 @@ in
         local.path = "/var/lib/tempo/traces";
         wal.path = "/var/lib/tempo/wal";
       };
-      ingester = {
-        lifecycler.address = "127.0.0.1";
-      };
     };
   };
   services.grafana.provision.datasources.settings = {

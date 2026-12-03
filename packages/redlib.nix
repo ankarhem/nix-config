@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage (_: {
   cargoHash = "sha256-XgHXqH4EF8TEOI+cKJ0Z2j6QYRCwGgv8bmY8gZpPN9c=";
 
   doCheck = false;
+  dontCargoUseSystemLibs = true;
   # btls-sys builds vendored BoringSSL: patches via git, cmake build, bindgen
   nativeBuildInputs = [
     perl

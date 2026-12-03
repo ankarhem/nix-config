@@ -55,7 +55,6 @@
       email = "jakob@ankarhem.dev";
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      dnsPropagationCheck = true;
       environmentFile = config.sops.templates."cloudflare.env".path;
     };
     certs."internal.ankarhem.dev" = {
@@ -64,7 +63,6 @@
       email = "jakob@ankarhem.dev";
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      dnsPropagationCheck = true;
       environmentFile = config.sops.templates."cloudflare.env".path;
     };
     certs."internetfeno.men" = {
@@ -73,7 +71,6 @@
       email = "admin@internetfeno.men";
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      dnsPropagationCheck = true;
       environmentFile = config.sops.templates."cloudflare.env".path;
     };
     certs."internal.internetfeno.men" = {
@@ -82,7 +79,6 @@
       email = "admin@internetfeno.men";
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      dnsPropagationCheck = true;
       environmentFile = config.sops.templates."cloudflare.env".path;
     };
     certs."hub.internetfeno.men" = {
@@ -91,7 +87,6 @@
       email = "admin@internetfeno.men";
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      dnsPropagationCheck = true;
       environmentFile = config.sops.templates."cloudflare.env".path;
     };
   };

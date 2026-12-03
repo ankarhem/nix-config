@@ -11,23 +11,12 @@ let
     ];
   };
   overlays = lib.attrValues inputs.self.overlays ++ [
-    (
-      final: prev:
-      let
-        pkgs-unstable = import inputs.nixpkgs-unstable {
-          system = prev.stdenv.hostPlatform.system;
-          inherit config;
-        };
-        pkgs-darwin = import inputs.nixpkgs-darwin {
-          system = prev.stdenv.hostPlatform.system;
-          inherit config;
-        };
-      in
-      {
-        _unstable = pkgs-unstable;
-        _darwin = pkgs-darwin;
-      }
-    )
+    (final: prev: {
+      _unstable = import inputs.nixpkgs-unstable {
+        system = prev.stdenv.hostPlatform.system;
+        inherit config;
+      };
+    })
   ];
   nixBaseModule =
     { pkgs, ... }:

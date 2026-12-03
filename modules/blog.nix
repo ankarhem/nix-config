@@ -5,7 +5,9 @@
     {
       systemd.tmpfiles.rules = [
         "d /var/www 0755 root root - -"
-        "L /var/www/ankarhem.dev - - - - ${inputs.blog.packages.${pkgs.hostPlatform.system}.blog}/public"
+        "L /var/www/ankarhem.dev - - - - ${
+          inputs.blog.packages.${pkgs.stdenv.hostPlatform.system}.blog
+        }/public"
       ];
 
       services.nginx.virtualHosts."ankarhem.dev" = {

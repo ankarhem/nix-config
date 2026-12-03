@@ -29,9 +29,9 @@
     services.printing.enable = true;
     services.avahi.enable = true;
     services.avahi.nssmdns4 = true;
-    services.avahi.publish = {
-      enable = true;
-      addresses = true;
+    services.avahi.settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
     };
 
     home-manager.sharedModules = [
