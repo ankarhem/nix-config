@@ -19,7 +19,8 @@ in
   ];
   services.opentelemetry-collector = {
     enable = true;
-    package = pkgs.opentelemetry-collector-contrib; # compiled with extra exporters
+    # compiled with extra exporters; 26.11's 0.155.0 fails to build with Go 1.27
+    package = pkgs._unstable.opentelemetry-collector-contrib;
   };
 
   services.opentelemetry-collector.settings = {
