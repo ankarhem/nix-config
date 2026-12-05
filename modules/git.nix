@@ -12,7 +12,7 @@
 
         signing = {
           signByDefault = true;
-          key = lib.mkDefault "~/.ssh/id_ed25519.pub";
+          key = lib.mkDefault "~/.ssh/id_ecdsa_p521.pub";
         };
 
         ignores = [

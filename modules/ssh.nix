@@ -20,11 +20,16 @@
 
       programs.ssh = {
         enable = true;
+        package = pkgs.openssh;
         enableDefaultConfig = false;
 
         settings = {
           "*" = {
-            IdentityFile = [ "~/.ssh/id_ed25519" ];
+            IdentityFile = [
+              "~/.ssh/id_ecdsa_p521"
+              "~/.ssh/id_ed25519"
+            ];
+            KexAlgorithms = "^mlkem768x25519-sha256,sntrup761x25519-sha512";
           };
           "ssh.dev.azure.com" = {
             User = "git";
@@ -36,7 +41,10 @@
             User = "git";
             HostName = "github.com";
             IdentitiesOnly = true;
-            IdentityFile = [ "~/.ssh/id_ed25519" ];
+            IdentityFile = [
+              "~/.ssh/id_ecdsa_p521"
+              "~/.ssh/id_ed25519"
+            ];
             ControlMaster = "auto";
             ControlPath = "~/.ssh/S.%r@%h:%p";
             ControlPersist = "60m";
@@ -52,6 +60,7 @@
             Port = 1337;
             IdentitiesOnly = true;
             IdentityFile = [
+              "~/.ssh/id_ecdsa_p521"
               "~/.ssh/id_ed25519_sk"
               "~/.ssh/id_ecdsa_sk"
             ];
@@ -61,7 +70,7 @@
             User = "idealpink";
             Port = 22;
             IdentitiesOnly = true;
-            IdentityFile = homelabKeys;
+            IdentityFile = [ "~/.ssh/id_mldsa44_ed25519" ] ++ homelabKeys;
           };
           # Tangled knot (knot-rs, in-process ssh on 2222). The knot serves no
           # pty, so Ghostty's ssh-terminfo install hangs/fails on every connect.
@@ -72,7 +81,7 @@
             User = "git";
             Port = 2222;
             IdentitiesOnly = true;
-            IdentityFile = homelabKeys;
+            IdentityFile = [ "~/.ssh/id_ecdsa_p521" ] ++ homelabKeys;
           };
         };
       };
