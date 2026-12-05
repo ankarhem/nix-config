@@ -19,7 +19,7 @@ in
   config.flake.lib.authorizedKeys =
     fetchGithubKeys {
       username = "ankarhem";
-      sha256 = "0wqcmrsff263md06nksm8zrgiyd53vh4gxyv5rqgbz9kdb0fb0zh";
+      sha256 = "0jhxzp4nwkbyyzawvmfys8pa2bsdgd6vrwrig4cqyaq374h5wdyk";
     }
     ++ [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPn3Vi5Ctr8b7hT1a1+0lVKtGi65bPYzeck5EJ86jQLf herdr-mobile"
