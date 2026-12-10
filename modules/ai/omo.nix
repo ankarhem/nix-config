@@ -152,14 +152,14 @@ in
             };
             plan-consultant = {
               models = [
-                fable
+                # fable
                 opus
                 glm
               ];
             };
             plan-reviewer = {
               models = [
-                fable
+                # fable
                 opus
                 glm
               ];
@@ -167,7 +167,7 @@ in
             # Custom agents
             oracle = {
               models = [
-                fable
+                # fable
                 opus
                 glm
               ];
@@ -185,7 +185,7 @@ in
             # Built-in categories
             architect = {
               models = [
-                fable
+                # fable
                 opus
                 glm
               ];
@@ -198,7 +198,7 @@ in
             };
             deep-high = {
               models = [
-                fable
+                # fable
                 opus
                 glm
               ];
