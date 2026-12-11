@@ -13,6 +13,10 @@ in
   services.tempo = {
     enable = true;
     settings = {
+      live_store = {
+        wal.path = "/var/lib/tempo/live-store/traces";
+        shutdown_marker_dir = "/var/lib/tempo/live-store/shutdown-marker";
+      };
       server = {
         http_listen_port = 3200;
         grpc_listen_port = 3201;
