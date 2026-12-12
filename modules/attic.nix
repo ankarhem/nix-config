@@ -5,11 +5,25 @@ in
 {
   flake.modules.nixos.attic =
     { config, ... }:
+    let
+      dbUser = config.services.atticd.user;
+    in
     {
       sops.secrets."attic/server_token" = { };
       sops.templates."attic.env".content = ''
         ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64=${config.sops.placeholder."attic/server_token"}
       '';
+
+      services.postgresql = {
+        enable = true;
+        ensureDatabases = [ dbUser ];
+        ensureUsers = [
+          {
+            name = dbUser;
+            ensureDBOwnership = true;
+          }
+        ];
+      };
 
       services.atticd = {
         enable = true;
@@ -18,6 +32,11 @@ in
         environmentFile = config.sops.templates."attic.env".path;
 
         settings = {
+          database = {
+            # Explicit user avoids sqlx 0.9 defaulting to "anonymous" under peer auth (zhaofengli/attic#352)
+            url = "postgresql:///${dbUser}?host=/run/postgresql&user=${dbUser}";
+          };
+
           storage = {
             type = "local";
             path = "/mnt/DISKETTEN_drive/attic";
@@ -41,6 +60,8 @@ in
           };
         };
       };
+
+      systemd.services.atticd.after = [ "postgresql-setup.service" ];
 
       services.nginx.virtualHosts."attic.internetfeno.men" = {
         forceSSL = true;
