@@ -29,6 +29,7 @@ in
         ];
         users.users.${username} = {
           extraGroups = [ "podman" ];
+          linger = true;
           openssh.authorizedKeys.keys = self.lib.authorizedKeys;
         };
       };

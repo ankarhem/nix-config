@@ -2,12 +2,17 @@
 {
   flake.modules.homeManager.ai-apps =
     { lib, pkgs, ... }:
+    let
+      llm-agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+    in
     {
-      home.packages = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr
-        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-app
-        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core
-        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
+      home.packages = [
+        llm-agents.herdr
+        llm-agents.herdr-core
+      ]
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+        llm-agents.herdr-app
+        llm-agents.antigravity-cli
       ];
     };
 }
