@@ -16,6 +16,15 @@
 
     # https://github.com/NixOS/nixpkgs/pull/396940
     services.resolved.enable = true;
+
+    # Keep forwarded traffic (exit-node clients, containers) out of the tunnel; mangle runs before Tailscale's filter/ts-forward ACCEPT
+    networking.firewall.extraCommands = ''
+      ip46tables -t mangle -D FORWARD -o tun+ -j DROP 2>/dev/null || true
+      ip46tables -t mangle -A FORWARD -o tun+ -j DROP
+    '';
+    networking.firewall.extraStopCommands = ''
+      ip46tables -t mangle -D FORWARD -o tun+ -j DROP 2>/dev/null || true
+    '';
   };
 
   flake.modules.darwin.norcevpn = {

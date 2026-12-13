@@ -41,6 +41,7 @@
         lazyvim
         n8n
         nix
+        norcevpn
         pds
         profilarr
         redlib
