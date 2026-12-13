@@ -31,6 +31,9 @@
 
       # https://github.com/NixOS/nixpkgs/pull/396940
       services.resolved.enable = true;
+      # openvpn3-service-netcfg runs as the unprivileged `openvpn` user and needs polkitd
+      # (with its shipped net.openvpn.v3.rules) to register the VPN's DNS in systemd-resolved.
+      security.polkit.enable = true;
 
       # Keep forwarded traffic (exit-node clients, containers) out of the tunnel; mangle runs before Tailscale's filter/ts-forward ACCEPT
       networking.firewall.extraCommands = ''
