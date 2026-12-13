@@ -1,31 +1,46 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.norcevpn = {
-    # Download profile from https://jetshop.openvpn.com/devices
-    # Import and connect to profile
-    # openvpn3 config-import --config ./norce.ovpn --name NorceVPN --persistent
-    # openvpn3 session-start --config NorceVPN
-    # openvpn3 session-manage --config NorceVPN --disconnect
-    programs.openvpn3.enable = true;
+  flake.modules.nixos.norcevpn =
+    { pkgs, ... }:
+    {
+      # Download profile from https://jetshop.openvpn.com/devices
+      # Import and connect to profile
+      # openvpn3 config-import --config ./norce.ovpn --name NorceVPN --persistent
+      # openvpn3 session-start --config NorceVPN
+      # openvpn3 session-manage --config NorceVPN --disconnect
+      programs.openvpn3 = {
+        enable = true;
+        # Prevent GLib from launching a GUI browser over SSH or without a display,
+        # so openvpn3 falls back to printing the web-auth URL in the terminal.
+        package = pkgs.symlinkJoin {
+          name = "openvpn3";
+          paths = [ pkgs.openvpn3 ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/openvpn3 \
+              --run 'if [ -n "''${SSH_CONNECTION:-}" ] || { [ -z "''${DISPLAY:-}" ] && [ -z "''${WAYLAND_DISPLAY:-}" ]; }; then export GIO_LAUNCH_DESKTOP=/nonexistent GIO_USE_PORTALS=0; fi'
+          '';
+        };
+      };
 
-    # Helper aliases
-    environment.shellAliases = {
-      norcevpn-up = "openvpn3 session-start --config NorceVPN";
-      norcevpn-down = "openvpn3 session-manage --config NorceVPN --disconnect";
+      # Helper aliases
+      environment.shellAliases = {
+        norcevpn-up = "openvpn3 session-start --config NorceVPN";
+        norcevpn-down = "openvpn3 session-manage --config NorceVPN --disconnect";
+      };
+
+      # https://github.com/NixOS/nixpkgs/pull/396940
+      services.resolved.enable = true;
+
+      # Keep forwarded traffic (exit-node clients, containers) out of the tunnel; mangle runs before Tailscale's filter/ts-forward ACCEPT
+      networking.firewall.extraCommands = ''
+        ip46tables -t mangle -D FORWARD -o tun+ -j DROP 2>/dev/null || true
+        ip46tables -t mangle -A FORWARD -o tun+ -j DROP
+      '';
+      networking.firewall.extraStopCommands = ''
+        ip46tables -t mangle -D FORWARD -o tun+ -j DROP 2>/dev/null || true
+      '';
     };
-
-    # https://github.com/NixOS/nixpkgs/pull/396940
-    services.resolved.enable = true;
-
-    # Keep forwarded traffic (exit-node clients, containers) out of the tunnel; mangle runs before Tailscale's filter/ts-forward ACCEPT
-    networking.firewall.extraCommands = ''
-      ip46tables -t mangle -D FORWARD -o tun+ -j DROP 2>/dev/null || true
-      ip46tables -t mangle -A FORWARD -o tun+ -j DROP
-    '';
-    networking.firewall.extraStopCommands = ''
-      ip46tables -t mangle -D FORWARD -o tun+ -j DROP 2>/dev/null || true
-    '';
-  };
 
   flake.modules.darwin.norcevpn = {
     homebrew.casks = [
