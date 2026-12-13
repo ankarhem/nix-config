@@ -39,9 +39,14 @@
       networking.firewall.extraCommands = ''
         ip46tables -t mangle -D FORWARD -o tun+ -j DROP 2>/dev/null || true
         ip46tables -t mangle -A FORWARD -o tun+ -j DROP
+        # Only connections this host initiates may use the tunnel: drop new inbound
+        # connections on it (other VPN clients sit inside ranges the internal vhosts allow)
+        ip46tables -D nixos-fw -i tun+ -m conntrack --ctstate NEW -j DROP 2>/dev/null || true
+        ip46tables -I nixos-fw 1 -i tun+ -m conntrack --ctstate NEW -j DROP
       '';
       networking.firewall.extraStopCommands = ''
         ip46tables -t mangle -D FORWARD -o tun+ -j DROP 2>/dev/null || true
+        ip46tables -D nixos-fw -i tun+ -m conntrack --ctstate NEW -j DROP 2>/dev/null || true
       '';
     };
 
