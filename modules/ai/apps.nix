@@ -9,10 +9,10 @@
       home.packages = [
         llm-agents.herdr
         llm-agents.herdr-core
+        llm-agents.antigravity-cli
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         llm-agents.herdr-app
-        llm-agents.antigravity-cli
       ];
     };
 }

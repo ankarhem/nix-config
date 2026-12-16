@@ -53,6 +53,7 @@ in
         ./steering/intelligence.md
         ./steering/language.md
         ./steering/github.md
+        ./steering/agy.md
       ];
 
       sops.secrets."mcp_tokens/exa" = { };
