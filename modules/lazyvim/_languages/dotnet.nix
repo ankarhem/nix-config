@@ -2,16 +2,15 @@
 {
   programs.lazyvim = {
     extras = {
-      lang.dotnet = {
-        enable = true;
-        installDependencies = true;
-        installRuntimeDependencies = true;
-      };
+      lang.dotnet.enable = true;
     };
 
     extraPackages = with pkgs; [
       csharpier
-      omnisharp-roslyn
+      fantomas
+      _unstable.fsautocomplete
+      _unstable.netcoredbg
+      _unstable.omnisharp-roslyn
       (dotnetCorePackages.combinePackages [
         dotnetCorePackages.sdk_9_0-bin
         dotnetCorePackages.sdk_10_0-bin

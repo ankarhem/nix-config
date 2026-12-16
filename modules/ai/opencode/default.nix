@@ -74,7 +74,7 @@ in
             };
             omnisharp = {
               command = [
-                (lib.getExe pkgs.omnisharp-roslyn)
+                (lib.getExe pkgs._unstable.omnisharp-roslyn)
               ];
               args = [
                 "--languageserver"

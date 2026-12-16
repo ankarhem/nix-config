@@ -43,7 +43,7 @@
           nginx-language-server
           nil
           nixd
-          omnisharp-roslyn
+          _unstable.omnisharp-roslyn
           svelte-language-server
           tailwindcss-language-server
           vscode-js-debug
