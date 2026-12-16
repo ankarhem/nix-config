@@ -56,6 +56,7 @@
           argocd
           az
           bruno
+          csharp-ls
           inputs.grafana-cli.packages.${pkgs.stdenv.hostPlatform.system}.default
           inputs.graylog-cli.packages.${pkgs.stdenv.hostPlatform.system}.default
           local.clone_org
