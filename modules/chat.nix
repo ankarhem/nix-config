@@ -43,7 +43,7 @@
         with pkgs;
         [
           slack
-          whisper-cpp
+          _unstable.whisper-cpp
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           legcord
