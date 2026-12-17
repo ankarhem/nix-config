@@ -115,13 +115,12 @@ in
             provider.minThroughputTokensPerSecond = 0;
             fallbackChains = {
               ${glm.model} = [
-                glm53.model
-                opus
                 deepseek
+                opus
               ];
               ${glmFlash.model} = [
-                opus
                 deepseek
+                opus
               ];
             };
           };
@@ -207,13 +206,14 @@ in
             deep-low = {
               models = [
                 glm
-                glm53
+                deepseek
                 opus
               ];
             };
             quick = {
               models = [
                 glmFlash
+                deepseek
                 opus
               ];
             };
@@ -231,6 +231,7 @@ in
             };
             unspecified-low = {
               models = [
+                deepseek
                 glmFlash
                 opus
               ];
