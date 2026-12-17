@@ -26,6 +26,7 @@
         "legcord"
         "microsoft-teams"
       ];
+
       system.defaults.dock.persistent-apps = [
         "${pkgs.slack}/Applications/Slack.app/"
         "${pkgs._unstable.cinny-desktop}/Applications/Cinny.app/"
@@ -42,6 +43,7 @@
         with pkgs;
         [
           slack
+          whisper-cpp
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           legcord
