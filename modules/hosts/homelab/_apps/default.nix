@@ -148,6 +148,7 @@
 
   virtualisation.containers.enable = true;
   virtualisation.docker.enable = true;
+  users.users.idealpink.extraGroups = [ "docker" ];
   virtualisation.docker.daemon.settings = {
     dns = [ config.networking.custom.homelabIp ];
   };

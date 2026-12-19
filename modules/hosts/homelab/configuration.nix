@@ -15,6 +15,7 @@
         "${modulesPath}/virtualisation/proxmox-lxc.nix"
         ./_tailscale.nix
         ./_fail2ban.nix
+        ./_web-dev.nix
         ./_apps/default.nix
         "${self}/nixosModules/networking.nix"
       ]
@@ -71,7 +72,13 @@
       ];
     };
 
-  flake.modules.homeManager.homelab = {
-    home.stateVersion = "24.05";
-  };
+  flake.modules.homeManager.homelab =
+    { pkgs, ... }:
+    {
+      home.stateVersion = "24.05";
+      home.packages = with pkgs; [
+        ffmpeg # agent-browser record, browser video, media conversion
+        xvfb-run # headed browser / Electron runs without a display
+      ];
+    };
 }
