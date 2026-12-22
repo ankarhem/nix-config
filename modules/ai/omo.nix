@@ -10,17 +10,12 @@ let
     reasoning = "max";
   };
 
-  glm53 = {
-    model = "zai/glm-5.3";
-    reasoning = "max";
+  opus = "anthropic-subscription/claude-opus-5-6";
+  opusMedium = {
+    model = opus;
+    reasoning = "medium";
   };
-
-  opus = "anthropic-subscription/claude-opus-5-5";
-  opusLow = {
-    model = "anthropic-subscription/claude-opus-5-5";
-    reasoning = "low";
-  };
-  fable = "anthropic-subscription/claude-fable-5-2";
+  sonnet = "anthropic-subscription/claude-sonnet-5-6";
   deepseek = "opencode-go/deepseek-v4.1-flash";
 in
 {
@@ -140,26 +135,24 @@ in
             # Built-in agents
             explore = {
               models = [
+                sonnet
                 glmFlash
-                opusLow
               ];
             };
             librarian = {
               models = [
+                sonnet
                 glmFlash
-                opusLow
               ];
             };
             plan-consultant = {
               models = [
-                # fable
                 opus
                 glm
               ];
             };
             plan-reviewer = {
               models = [
-                # fable
                 opus
                 glm
               ];
@@ -167,7 +160,6 @@ in
             # Custom agents
             oracle = {
               models = [
-                # fable
                 opus
                 glm
               ];
@@ -185,7 +177,6 @@ in
             # Built-in categories
             architect = {
               models = [
-                # fable
                 opus
                 glm
               ];
@@ -193,12 +184,11 @@ in
             artistry = {
               models = [
                 glmFlash
-                opus
+                opusMedium
               ];
             };
             deep-high = {
               models = [
-                # fable
                 opus
                 glm
               ];
@@ -207,14 +197,14 @@ in
               models = [
                 glm
                 deepseek
-                opus
+                sonnet
               ];
             };
             quick = {
               models = [
                 glmFlash
                 deepseek
-                opus
+                opusMedium
               ];
             };
             ultrabrain = {
@@ -233,19 +223,19 @@ in
               models = [
                 deepseek
                 glmFlash
-                opus
+                opusMedium
               ];
             };
             visual-engineering = {
               models = [
                 glmFlash
-                opus
+                opusMedium
               ];
             };
             writing = {
               models = [
                 glmFlash
-                opusLow
+                opusMedium
               ];
             };
           };
