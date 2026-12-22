@@ -28,19 +28,9 @@ in
     }:
     let
       llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-      omo-upstream = llmAgents.omo-ai;
-      # Upstream omo-ai does not ship direnv on PATH; the vendored
-      # pi-direnv extension shells out to `direnv export json`, so keep
-      # the guarantee the old local package provided.
-      omo-ai = pkgs.symlinkJoin {
-        name = "omo-ai";
-        paths = [ omo-upstream ];
-        buildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-          wrapProgram $out/bin/omo \
-            --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.direnv ]}
-        '';
-      };
+      # llm-agents' omo-ai tracks npm, where publishing is suspended upstream
+      # (code-yeongyu/oh-my-openagent#17310); pull the release binary instead.
+      omo-ai = pkgs.local.omo-ai.override { claudeCode = llmAgents.claude-code; };
     in
     {
       home.packages = [ omo-ai ];
