@@ -6,6 +6,12 @@ in
   flake.modules.nixos.redlib =
     { config, pkgs, ... }:
     {
+      sops.secrets."redlib/reddit_cookie" = { };
+
+      sops.templates."redlib.env".content = ''
+        REDLIB_REDDIT_COOKIE=${config.sops.placeholder."redlib/reddit_cookie"}
+      '';
+
       services.redlib = {
         enable = true;
         address = "127.0.0.1";
@@ -13,12 +19,14 @@ in
         inherit port;
 
         settings = {
-          SFW_ONLY = "on";
-          ROBOTS_DISABLE_INDEXING = "on";
-          # ENABLE_RSS = "on";
-          BANNER = "Private instance";
+          REDLIB_SFW_ONLY = "on";
+          REDLIB_ROBOTS_DISABLE_INDEXING = "on";
+          # REDLIB_ENABLE_RSS = "on";
+          REDLIB_BANNER = "Private instance";
         };
       };
+
+      systemd.services.redlib.serviceConfig.EnvironmentFile = config.sops.templates."redlib.env".path;
 
       services.nginx.virtualHosts."redlib.internetfeno.men" = {
         forceSSL = true;

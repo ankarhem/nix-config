@@ -7,21 +7,22 @@
   cmake,
 }:
 
-# TODO: Remove this once redlib fixes their annoying issues
+# Newer than nixpkgs' redlib and includes fixes for Reddit blocking anonymous
+# requests (session-based backends, unmerged upstream fixes).
 rustPlatform.buildRustPackage (_: {
   pname = "redlib";
-  version = "0-unstable-ba116c1";
+  version = "2026.1210.1";
 
   src = fetchFromGitHub {
-    owner = "redlib-org";
+    owner = "Nachtalb";
     repo = "redlib";
-    rev = "ba116c1186f6b0f9d45f0ae50c827e13eb2f5ea2";
-    hash = "sha256-qv7vIls9BwgwDQuKEQU72J10MpaMfcLvIGfzl628eNU=";
+    rev = "e3deb34d39408d7548c212423a2c71812824f759";
+    hash = "sha256-k0Bl44D0m+sXaFYTrIHDtWgLnN8KnzngUPb37Ol8SC8=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-XgHXqH4EF8TEOI+cKJ0Z2j6QYRCwGgv8bmY8gZpPN9c=";
+  cargoHash = "sha256-nDGwXOIb7JjnV9mvghUoh6qe/3OSiBKL+S1iUASNf90=";
 
   doCheck = false;
   dontCargoUseSystemLibs = true;
@@ -36,7 +37,7 @@ rustPlatform.buildRustPackage (_: {
 
   meta = {
     description = "Private front-end for Reddit";
-    homepage = "https://github.com/redlib-org/redlib";
+    homepage = "https://github.com/Nachtalb/redlib";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ KP64 ];
     mainProgram = "redlib";
