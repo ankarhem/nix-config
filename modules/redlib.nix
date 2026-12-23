@@ -1,6 +1,7 @@
 { inputs, ... }:
 let
   port = 8087;
+  anubisPort = 8089;
 in
 {
   flake.modules.nixos.redlib =
@@ -28,11 +29,17 @@ in
 
       systemd.services.redlib.serviceConfig.EnvironmentFile = config.sops.templates."redlib.env".path;
 
+      services.anubis.instances.redlib.settings = {
+        TARGET = "http://127.0.0.1:${toString port}";
+        BIND = "127.0.0.1:${toString anubisPort}";
+        BIND_NETWORK = "tcp";
+      };
+
       services.nginx.virtualHosts."redlib.internetfeno.men" = {
         forceSSL = true;
         useACMEHost = "internetfeno.men";
         locations."/" = {
-          proxyPass = "http://127.0.0.1:${toString port}";
+          proxyPass = "http://127.0.0.1:${toString anubisPort}";
           extraConfig = ''
             proxy_http_version 1.1;
           '';
