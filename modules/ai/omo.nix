@@ -185,27 +185,29 @@ in
             };
             deep-low = {
               models = [
-                glm
+                opusMedium
                 deepseek
-                sonnet
+                glm
               ];
             };
             quick = {
               models = [
-                glmFlash
                 deepseek
+                glmFlash
                 opusMedium
               ];
             };
             ultrabrain = {
               models = [
                 opus
+                deepseek
                 glm
               ];
             };
             unspecified-high = {
               models = [
                 opus
+                deepseek
                 glm
               ];
             };
@@ -218,7 +220,7 @@ in
             };
             visual-engineering = {
               models = [
-                glmFlash
+                deepseek
                 opusMedium
               ];
             };
