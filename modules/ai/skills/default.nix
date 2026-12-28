@@ -25,6 +25,7 @@ in
       graylogCliSkills = readSkillsFrom "${inputs.graylog-cli}/skills";
       ponytailSkills = readSkillsFrom "${inputs.ponytail}/skills";
       impeccableSkills = readSkillsFrom "${inputs.impeccable-skill}/.opencode/skills";
+      securityAuditSkills = readSkillsFrom "${inputs.security-audit-skill}/skills";
 
       llm-agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
       agentBrowser = llm-agents.agent-browser;
@@ -74,6 +75,9 @@ in
         // (lib.getAttrs [
           "graylog-cli"
         ] graylogCliSkills)
+        // (lib.getAttrs [
+          "security-audit"
+        ] securityAuditSkills)
         // {
           "temporal-developer" = inputs.temporalio-skill;
           "agent-browser" = (readSkillsFrom "${agentBrowser}/share/agent-browser/skills").agent-browser;

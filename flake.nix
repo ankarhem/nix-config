@@ -44,6 +44,8 @@
     rust-skill.flake = false;
     rust-skill.url = "github:leonardomso/rust-skills";
     scripts.url = "github:ankarhem/scripts";
+    security-audit-skill.flake = false;
+    security-audit-skill.url = "github:cloudflare/security-audit-skill";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
     sops-nix.url = "github:Mic92/sops-nix";
     tangled.inputs.flake-compat.url = "github:edolstra/flake-compat";
