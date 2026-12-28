@@ -18,6 +18,7 @@
     # ./open-webui.nix
     ./opencode-server/default.nix
     ./picoshare.nix
+    ./rustfs.nix
     ./seafile.nix
     ./swerdle.nix
     ./synology.nix
