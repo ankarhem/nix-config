@@ -11,16 +11,16 @@
 }:
 
 let
-  version = "5.1.183";
+  version = "5.1.201";
 
   binaries = {
     x86_64-linux = {
       asset = "linux-x64";
-      hash = "sha256-StYQGigOjZ5/5Cm66GeGj40BS91u092t0BmurYf0R80=";
+      hash = "sha256-kRA78W8+b3wsd7MwRKI43XT96pL5+ToMl7rqVrqGsYo=";
     };
     aarch64-darwin = {
       asset = "darwin-arm64";
-      hash = "sha256-o6nqHBgi/E/VDPoWUVAWnKPOBbOwrHf60N41I0g5Qec=";
+      hash = "sha256-VontLnKrKacxGCpVuHeKYygC+Z7JmpBOY3o3BFnURPo=";
     };
   };
 
