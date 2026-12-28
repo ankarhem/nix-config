@@ -8,6 +8,7 @@
   imports = [
     "${self}/nixosModules/docker.nix"
     ./arrs/default.nix
+    ./artstore.nix
     ./baikal.nix
     ./dokploy.nix
     ./hitster.nix
